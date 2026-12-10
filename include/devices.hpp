@@ -1,22 +1,18 @@
 #pragma once
 #include "main.h"
 
+// Controller //
+pros::Controller controller(CONTROLLER_MASTER);
+
 // Drivetrain Motors //
-pros::Motor front_left(1, pros::v5::MotorGears::blue);
-pros::Motor front_right(-10, pros::v5::MotorGears::blue);
-pros::Motor back_left(-11, pros::v5::MotorGears::blue);
-pros::Motor back_right(20, pros::v5::MotorGears::blue);
+pros::MotorGroup left({1, -11}, pros::v5::MotorGears::blue);
+pros::MotorGroup right({-10, -20}, pros::v5::MotorGears::blue);
 
-pros::MotorGroup left({1, -11});
-pros::MotorGroup right({-10, -20});
-
-// Lift Motor Group //
+// Lift Motors //
 pros::MotorGroup lift({15, -16}, pros::v5::MotorGears::red);
 
 // Toggles //
-pros::Motor left_toggle(2, pros::v5::MotorGears::rpm_200); // half motor
-pros::Motor right_toggle(8, pros::v5::MotorGears::rpm_200); // half motor
-pros::Motor back_toggle(13, pros::v5::MotorGears::rpm_200); // half motor
+pros::MotorGroup toggles({2, 8, 13}, pros::v5::MotorGears::rpm_200);
 
 // Claw //
 pros::Motor roller(18, pros::v5::MotorGears::rpm_200); // half motor

@@ -1,3 +1,4 @@
+#pragma once
 /**
  * \file main.h
  *
@@ -41,7 +42,10 @@
  */
 // #include "okapi/api.hpp"
 # include "lemlib/api.hpp"
-# include "devices.hpp"
+#include "devices.hpp"
+#include "teleop.hpp"
+#include "routines.hpp"
+#include "auto.hpp"
 
 /**
  * If you find doing pros::Motor() to be tedious and you'd prefer just to do
