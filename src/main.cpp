@@ -2,8 +2,9 @@
 
 
 void initialize() {
-	pros::lcd::initialize();
-	pros::lcd::register_btn1_cb(switch_auto); // Add mapping for auto select
+	// pros::lcd::initialize();
+
+	// pros::lcd::register_btn1_cb(switch_auto); // Add mapping for auto select
 }
 
 void disabled() {
@@ -19,5 +20,6 @@ void competition_initialize() {}
 void autonomous() {}
 
 void opcontrol() {
+	controller.rumble("...");
 	teleop();
 }
