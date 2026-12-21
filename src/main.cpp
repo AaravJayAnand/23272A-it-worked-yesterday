@@ -1,4 +1,6 @@
 #include "main.h"
+#include "devices.hpp"
+#include "pros/motors.h"
 
 
 void initialize() {
@@ -20,6 +22,7 @@ void competition_initialize() {}
 void autonomous() {}
 
 void opcontrol() {
+	chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
 	controller.rumble("...");
 	teleop();
 }

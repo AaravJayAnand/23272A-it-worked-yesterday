@@ -5,18 +5,18 @@
 pros::Controller controller(CONTROLLER_MASTER);
 
 // Drivetrain Motors //
-pros::MotorGroup left({1, -11}, pros::v5::MotorGears::blue);
-pros::MotorGroup right({-10, -20}, pros::v5::MotorGears::blue);
+pros::MotorGroup left({-1, 11}, pros::v5::MotorGears::blue);
+pros::MotorGroup right({10, -20}, pros::v5::MotorGears::blue);
 
 // Lift Motors //
 pros::MotorGroup lift({15, -16}, pros::v5::MotorGears::red);
 
 // Toggles //
-pros::MotorGroup toggles({2, 8, 13}, pros::v5::MotorGears::rpm_200);
+pros::Motor toggle(6, pros::v5::MotorGears::rpm_200);
 
 // Claw //
 pros::Motor roller(18, pros::v5::MotorGears::rpm_200); // half motor
-pros::adi::DigitalOut claw('A', true); // starts off closed (piston extended)
+pros::adi::DigitalOut claw('A', false); // starts off closed (piston extended)
 
 // Chassis //
 // TODO: add proper tracker offsets, measure reversal, etc;
