@@ -32,7 +32,7 @@ double curve(double n) { // exponential curve
 // actual teleop loop
 void teleop() {
 	double roller_state = 0;
-	bool claw_closed = false;
+	bool claw_closed = true;
 
 	while (true) {
 		// // print robot location to the brain screen

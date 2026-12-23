@@ -1,6 +1,7 @@
 #include "main.h"
 #include "devices.hpp"
 #include "lemlib/chassis/chassis.hpp"
+#include "pros/motors.h"
 
 
 void initialize() {
@@ -22,6 +23,8 @@ void initialize() {
             pros::delay(100);
         }
     });
+    chassis.setPose(0, 0, 0);
+    claw.set_value(false);
 }
 
 void disabled() {
@@ -35,15 +38,30 @@ void disabled() {
 void competition_initialize() {}
 
 void autonomous() {
-    chassis.setPose(0, 0, 0);
-    chassis.swingToHeading(-45, DriveSide::LEFT, 1000, {}, true);
+    chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
+    chassis.swingToHeading(-20, DriveSide::LEFT, 500, {.minSpeed=100}, true); // swing to hit toggle
+    pros::delay(185); // wait to start toggle
+    toggle.move(-90); // start toggle
+    pros::delay(200); // wait for toggle to finish
+    toggle.move(0); // stop toggle
+    chassis.setPose(0, 0, 0); // reset current pose to make it easier to write auton (bot starts at an angle as seen by swing)
+    chassis.swingToPoint(-7, -6, DriveSide::RIGHT, 600, {.minSpeed=90}, true); // swing towards alliance goal
+    pros::delay(100);
+    lift.move(70); // start bringing lift up
     pros::delay(500);
-    toggle.move(-90);
-    pros::delay(200);
+    lift.move(0); // stop lift
+    chassis.moveToPoint(-2.25, -13, 800, {.minSpeed=60}, true); // move to goal
+    pros::delay(500);
+    lift.move(-120); // bring lift down
+    pros::delay(350);
+    lift.move(0); // stop lift
+    roller.move(-40); // spin roller outward for easy release
+    claw.set_value(true); // open claw (retract piston)
+    pros::delay(300);
+    chassis.moveToPoint(3, -13, 1000, {.forwards=false, .minSpeed=100}, false);
 }
 
 void opcontrol() {
-    autonomous();
 	// pros::Task screen_task([&]() {
     //     while (true) {
     //         // print robot location to the brain screen

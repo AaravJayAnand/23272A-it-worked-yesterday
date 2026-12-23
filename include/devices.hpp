@@ -27,8 +27,8 @@ pros::Imu imu(7);
 pros::Rotation horizontal_sensor(8);
 pros::Rotation vertical_sensor(-9);
 
-lemlib::TrackingWheel horizontal_tracker(&horizontal_sensor, lemlib::Omniwheel::NEW_2, 2, 1);
-lemlib::TrackingWheel vertical_tracker(&vertical_sensor, lemlib::Omniwheel::NEW_2, 0.4, 1);
+lemlib::TrackingWheel horizontal_tracker(&horizontal_sensor, lemlib::Omniwheel::NEW_2, 0.5, 1);
+lemlib::TrackingWheel vertical_tracker(&vertical_sensor, lemlib::Omniwheel::NEW_2, 0.75, 1);
 lemlib::OdomSensors odometry(&vertical_tracker, nullptr, &horizontal_tracker, nullptr, &imu); 
 
 lemlib::ControllerSettings lateral_controller(12, // proportional gain (kP)
