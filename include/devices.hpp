@@ -9,7 +9,7 @@ pros::MotorGroup left({-1, 11}, pros::v5::MotorGears::blue);
 pros::MotorGroup right({10, -20}, pros::v5::MotorGears::blue);
 
 // Lift Motors //
-pros::MotorGroup lift({15, -16}, pros::v5::MotorGears::red);
+pros::MotorGroup lift({15, -16}, pros::v5::MotorGears::green);
 
 // Toggles //
 pros::Motor toggle(6, pros::v5::MotorGears::rpm_200);
@@ -25,13 +25,13 @@ lemlib::Drivetrain drivetrain(&left, &right, 13.5, lemlib::Omniwheel::NEW_325, 3
 
 pros::Imu imu(7);
 pros::Rotation horizontal_sensor(8);
-pros::Rotation vertical_sensor(9);
+pros::Rotation vertical_sensor(-9);
 
 lemlib::TrackingWheel horizontal_tracker(&horizontal_sensor, lemlib::Omniwheel::NEW_2, 2, 1);
-lemlib::TrackingWheel vertical_tracker(&vertical_sensor, lemlib::Omniwheel::NEW_2, 2, 1);
+lemlib::TrackingWheel vertical_tracker(&vertical_sensor, lemlib::Omniwheel::NEW_2, 0.4, 1);
 lemlib::OdomSensors odometry(&vertical_tracker, nullptr, &horizontal_tracker, nullptr, &imu); 
 
-lemlib::ControllerSettings lateral_controller(10, // proportional gain (kP)
+lemlib::ControllerSettings lateral_controller(12, // proportional gain (kP)
                                               0, // integral gain (kI)
                                               3, // derivative gain (kD)
                                               3, // anti windup
@@ -42,7 +42,7 @@ lemlib::ControllerSettings lateral_controller(10, // proportional gain (kP)
                                               20 // maximum acceleration (slew)
 );
 
-lemlib::ControllerSettings angular_controller(2, // proportional gain (kP)
+lemlib::ControllerSettings angular_controller(2.1, // proportional gain (kP)
                                               0, // integral gain (kI)
                                               10, // derivative gain (kD)
                                               3, // anti windup

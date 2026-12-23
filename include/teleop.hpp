@@ -1,7 +1,6 @@
 #pragma once
-#include "devices.hpp"
 #include "main.h"
-#include "pros/motors.h"
+#include "pros/misc.h"
 
 /* quick reference of controls 
 * drive - split arcade: left throttle
@@ -34,11 +33,24 @@ double curve(double n) { // exponential curve
 void teleop() {
 	double roller_state = 0;
 	bool claw_closed = false;
+
 	while (true) {
+		// // print robot location to the brain screen
+		// pros::lcd::clear_line(0);
+		// pros::lcd::clear_line(1);
+		// pros::lcd::clear_line(2);
+		
+		// pros::lcd::print(0, "X: %f", chassis.getPose().x); // x
+		// pros::lcd::print(1, "Y: %f", chassis.getPose().y); // y
+		// pros::lcd::print(2, "Theta: %f", chassis.getPose().theta); // heading
+
 		// drive //
-		// TODO: fix curve
 		double throttle = curve(controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y));
 		double direction = curve(controller.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_X));
+
+		if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_B)) {
+			throttle = throttle / 4;
+		}
 
 		if (roller_state < 0) {
 			roller_state += 0.05;
@@ -49,9 +61,9 @@ void teleop() {
 
 		// lift //
 		if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
-			lift.move(120);
+			lift.move(127);
 		} else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R2)) {
-			lift.move(-50);
+			lift.move(-80);
 		} else {
 			lift.move(0);
 		}
@@ -81,7 +93,6 @@ void teleop() {
 		} else {
 			toggle.move(0);
 		}
-
 
 		pros::delay(10);
 	}
